@@ -1,0 +1,55 @@
+:root {
+    --bg-color: #Fdfbf7;      
+    --primary-color: #8D6E63;
+    --secondary-color: #D7CCC8; 
+    --text-color: #3E2723;    
+    --accent-color: #A1887F;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+.navbar {
+    background-color: var(--primary-color) !important;
+}
+.navbar-brand, .nav-link {
+    color: #fff !important;
+}
+
+
+.book-card {
+    background: #fff;
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
+}
+.book-card:hover {
+    transform: translateY(-5px);
+}
+.book-card img {
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px 10px 0 0;
+}
+
+
+.btn-earth {
+    background-color: var(--primary-color);
+    color: white;
+}
+.btn-earth:hover {
+    background-color: #6D4C41;
+    color: white;
+}
+
+
+.filter-box {
+    background-color: var(--secondary-color);
+    padding: 20px;
+    border-radius: 10px;
+}

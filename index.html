@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yağmur Dijital Kütüphane</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">📚 Yağmur Library</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Ana Sayfa</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">Tüm Kitaplar</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">Hakkımızda</a></li>
+                    <li class="nav-item">
+                        <button class="btn btn-outline-light ms-2" data-bs-toggle="modal" data-bs-target="#favModal">
+                             ❤ Favorilerim
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="text-center mb-5">
+            <h1>“Bilginin sessizce konuştuğu yer.”</h1>
+            <p class="lead">Kurumsal eğitim materyalleri ve dünya klasikleri.</p>
+        </div>
+
+        <div class="row">
+            <div class="col-md-8">
+                <h3 class="mb-3">Öne Çıkan Kitaplar</h3>
+                <div id="loading" class="text-center my-5">
+                    <div class="spinner-border text-brown" role="status"></div>
+                    <p>Kütüphane taranıyor...</p>
+                </div>
+                <div id="book-list" class="row g-4">
+                    </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="filter-box sticky-top" style="top: 20px; z-index: 1;">
+                    <h4>🔍 Kitap Ara & Filtrele</h4>
+                    <hr>
+                    <div class="mb-3">
+                        <label class="form-label">Kitap Adı</label>
+                        <input type="text" id="searchInput" class="form-control" placeholder="Örn: Python, Roman...">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Sıralama</label>
+                        <select id="sortSelect" class="form-select">
+                            <option value="new">Yeniden Eskiye</option>
+                            <option value="old">Eskiden Yeniye</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-earth w-100" onclick="searchBooks()">Ara</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="favModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content" style="background-color: var(--bg-color);">
+                <div class="modal-header">
+                    <h5 class="modal-title">Favori Kitaplarım</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="favList">
+                    <p class="text-muted">Henüz favori eklemediniz.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        if ("serviceWorker" in navigator) {
+          navigator.serviceWorker.register("./service-worker.js")
+            .then(reg => console.log("SW kayıt edildi:", reg.scope))
+            .catch(err => console.log("SW hata:", err));
+        }
+      </script>
+</body>
+</html>

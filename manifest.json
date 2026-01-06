@@ -1,0 +1,24 @@
+{
+    "name": "Yağmur Library - Dijital Eğitim Merkezi",
+    "short_name": "YağmurLib",
+    "description": "Kurumsal eğitim materyalleri ve dijital kütüphane platformu.",
+    "start_url": "/Yagmur-lib/index.html",
+    "display": "standalone",
+    "background_color": "#Fdfbf7",
+    "theme_color": "#8D6E63",
+    "orientation": "portrait",
+    "icons": [
+      {
+        "src": "images/icon-192.png",
+        "sizes": "192x192",
+        "type": "image/png",
+        "purpose": "any maskable"
+      },
+      {
+        "src": "images/icon-512.png",
+        "sizes": "512x512",
+        "type": "image/png",
+        "purpose": "any"
+      }
+    ]
+  }
