@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const bookListContainer = document.getElementById('book-list');
     if (bookListContainer) {
         bookListContainer.innerHTML = '';
-        fetchBooks('classic');
+        fetchBooks('classic'); 
         loadFavorites();
     }
 
@@ -199,18 +199,24 @@ async function fallbackToLocalData() {
     `;
 
     try {
-        const res = await fetch('./books.json');
-        if (!res.ok) throw new Error("Local JSON bulunamadı");
+       
+        const res = await fetch('/Yagmur-lib/books.json');
+
+       
+        const contentType = res.headers.get("content-type");
+        if (!contentType || !contentType.includes("application/json")) {
+            throw new Error("JSON yerine başka bir şey geldi.");
+        }
 
         const data = await res.json();
         renderBooks(data.docs);
     } catch (e) {
+        console.error("Yerel veri de yüklenemedi.", e);
         list.innerHTML += `
             <div class="alert alert-danger w-100">
                 Offline veri yüklenemedi.
             </div>
         `;
-        console.error("Yerel veri de yüklenemedi.", e);
     }
 }
 
